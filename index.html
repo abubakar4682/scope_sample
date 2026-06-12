@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scope — Guides</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green:#1B4332; --green-mid:#2D6A4F; --green-light:#40916C;
+  --green-tint:#D8F3DC; --green-bg:#F0F7F2;
+  --red:#E63946; --text:#111827; --soft:#6B7280; --xsoft:#9CA3AF;
+  --border:#E5E7EB; --bg:#F9FAFB; --white:#fff;
+  --tip-bg:#ECFDF5; --warn-bg:#FFFBEB; --warn-border:#FDE68A;
+  --r:12px; --sh:0 1px 4px rgba(0,0,0,.07),0 4px 12px rgba(0,0,0,.04);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* NAV */
+nav{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;}
+.logo{font-weight:800;font-size:1.25rem;letter-spacing:-.03em;color:var(--green);cursor:pointer;}
+.logo span{color:var(--red);}
+.nav-links{display:flex;align-items:center;gap:28px;}
+.nav-links a{font-size:.875rem;font-weight:500;color:var(--soft);text-decoration:none;transition:color .15s;cursor:pointer;}
+.nav-links a:hover{color:var(--text);}
+.nav-links a.active{color:var(--green);font-weight:600;border-bottom:2px solid var(--green);padding-bottom:2px;}
+.nav-cta{background:var(--green);color:#fff;font-size:.8rem;font-weight:700;padding:8px 18px;border-radius:8px;text-decoration:none;cursor:pointer;}
+
+/* SCREENS */
+.screen{display:none;animation:fadeIn .18s ease;}
+.screen.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ─── HOME ─── */
+.hero{background:var(--green);padding:52px 32px;text-align:center;}
+.hero h1{font-size:2rem;font-weight:800;color:#fff;margin-bottom:18px;}
+.search-wrap{max-width:560px;margin:0 auto;position:relative;}
+.search-wrap input{width:100%;padding:14px 48px 14px 18px;border:none;border-radius:10px;font-family:inherit;font-size:.95rem;color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.12);outline:none;}
+.search-wrap svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--xsoft);}
+
+.guides-body{max-width:1020px;margin:0 auto;padding:36px 32px 60px;}
+.role-tabs{display:flex;border-bottom:2px solid var(--border);margin-bottom:32px;}
+.role-tab{font-size:.9rem;font-weight:600;padding:12px 20px;color:var(--soft);cursor:pointer;border:none;background:none;font-family:inherit;position:relative;bottom:-2px;border-bottom:2px solid transparent;transition:color .15s;}
+.role-tab.active{color:var(--green);border-bottom-color:var(--green);}
+.section-label{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:16px;margin-top:32px;}
+.section-label:first-of-type{margin-top:0;}
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:8px;}
+.guide-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:20px;cursor:pointer;transition:box-shadow .15s,border-color .15s;}
+.guide-card:hover{box-shadow:var(--sh);border-color:#D1D5DB;}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;}
+.card-icon{width:40px;height:40px;border-radius:10px;background:var(--green-bg);display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+.read-time{font-size:.75rem;font-weight:600;color:var(--soft);background:var(--bg);border:1px solid var(--border);padding:3px 8px;border-radius:20px;}
+.card-title{font-size:.9rem;font-weight:700;margin-bottom:6px;}
+.card-desc{font-size:.82rem;color:var(--soft);line-height:1.5;margin-bottom:14px;}
+.card-link{font-size:.82rem;font-weight:700;color:var(--green);text-decoration:none;}
+.view-all{text-align:center;margin-top:24px;}
+.view-all a{font-size:.875rem;font-weight:700;color:var(--green);text-decoration:none;cursor:pointer;}
+
+/* ─── ARTICLE ─── */
+.back-bar{max-width:1020px;margin:0 auto;padding:16px 32px 0;}
+.back-btn{font-size:.82rem;font-weight:600;color:var(--soft);background:none;border:none;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:5px;transition:color .15s;}
+.back-btn:hover{color:var(--green);}
+
+.article-wrap{max-width:1020px;margin:0 auto;padding:32px 32px 60px;display:grid;grid-template-columns:220px 1fr;gap:48px;}
+.article-sidebar{position:sticky;top:76px;align-self:start;}
+.sb-heading{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--xsoft);margin-bottom:14px;}
+.sb-nav{list-style:none;}
+.sb-nav li{margin-bottom:2px;}
+.sb-nav a{display:block;font-size:.82rem;font-weight:500;color:var(--soft);padding:5px 10px;border-left:2px solid var(--border);text-decoration:none;transition:color .15s,border-color .15s;cursor:pointer;}
+.sb-nav a:hover,.sb-nav a.active{color:var(--green);border-left-color:var(--green);font-weight:600;}
+
+.crumb{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--soft);margin-bottom:20px;flex-wrap:wrap;}
+.crumb span{cursor:pointer;} .crumb span:hover{color:var(--green);}
+.crumb-sep{color:var(--border);}
+.atags{display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+.tag{font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:20px;}
+.tag-green{background:var(--green);color:#fff;}
+.tag-grey{background:var(--bg);border:1px solid var(--border);color:var(--soft);}
+.tag-module{border:1px solid var(--border);color:var(--soft);background:var(--white);}
+.atitle{font-size:1.75rem;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-bottom:12px;}
+.aintro{font-size:.95rem;color:var(--soft);line-height:1.7;margin-bottom:28px;border-bottom:1px solid var(--border);padding-bottom:24px;}
+.step{display:flex;gap:18px;margin-bottom:28px;}
+.step-num{width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-size:.875rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.step-title{font-size:1rem;font-weight:700;margin-bottom:8px;}
+.step-desc{font-size:.9rem;color:var(--soft);line-height:1.65;}
+.step-desc strong{color:var(--text);font-weight:600;}
+.tip-box{background:var(--tip-bg);border-left:3px solid var(--green-light);border-radius:0 8px 8px 0;padding:12px 16px;font-size:.875rem;color:var(--green-mid);line-height:1.6;margin:14px 0;}
+.warn-box{background:var(--warn-bg);border-left:3px solid var(--warn-border);border-radius:0 8px 8px 0;padding:12px 16px;font-size:.875rem;color:#92400E;line-height:1.6;margin:14px 0;}
+.tip-box strong,.warn-box strong{font-weight:700;}
+.anav{display:flex;justify-content:space-between;align-items:center;margin-top:36px;padding-top:24px;border-top:1px solid var(--border);}
+.btn-out{font-size:.875rem;font-weight:600;color:var(--text);background:var(--white);border:1px solid var(--border);padding:10px 18px;border-radius:8px;cursor:pointer;font-family:inherit;text-decoration:none;transition:border-color .15s;}
+.btn-out:hover{border-color:#9CA3AF;}
+.btn-pri{font-size:.875rem;font-weight:700;color:#fff;background:var(--green);border:none;padding:10px 18px;border-radius:8px;cursor:pointer;font-family:inherit;text-decoration:none;transition:background .15s;}
+.btn-pri:hover{background:var(--green-mid);}
+
+/* ─── MODULE HUB ─── */
+.hub-body{max-width:1020px;margin:0 auto;padding:32px 32px 60px;}
+.hub-crumb{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--soft);margin-bottom:20px;}
+.hub-crumb span{cursor:pointer;} .hub-crumb span:hover{color:var(--green);}
+.hub-title{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:6px;}
+.hub-sub{font-size:.9rem;color:var(--soft);margin-bottom:28px;}
+.modules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.mod-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:20px;cursor:pointer;transition:box-shadow .15s,border-color .15s;display:flex;flex-direction:column;}
+.mod-card:hover{box-shadow:var(--sh);border-color:#D1D5DB;}
+.mod-card.coming-soon{opacity:.55;cursor:default;}
+.mod-card.coming-soon:hover{box-shadow:none;border-color:var(--border);}
+.mod-icon-wrap{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.mod-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+.mod-name{font-size:.9rem;font-weight:700;}
+.most-common{font-size:.68rem;font-weight:700;color:var(--green);background:var(--green-bg);border:1px solid var(--green-tint);padding:2px 7px;border-radius:20px;margin-left:auto;white-space:nowrap;}
+.coming-pill{font-size:.68rem;font-weight:700;color:var(--soft);background:var(--bg);border:1px solid var(--border);padding:2px 7px;border-radius:20px;margin-left:auto;white-space:nowrap;}
+.mod-desc{font-size:.8rem;color:var(--soft);line-height:1.5;margin-bottom:14px;flex:1;}
+.mod-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:12px;margin-top:auto;}
+.mod-link{font-size:.82rem;font-weight:700;color:var(--green);text-decoration:none;}
+.incl-video{font-size:.75rem;color:var(--xsoft);}
+
+/* ─── MODULE ARTICLE (3 col with video rail) ─── */
+.mod-article-wrap{max-width:1020px;margin:0 auto;padding:32px 32px 60px;display:grid;grid-template-columns:200px 1fr 240px;gap:36px;}
+.video-rail{position:sticky;top:76px;align-self:start;}
+.vr-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--xsoft);margin-bottom:10px;}
+.vid-thumb{background:#0D1B14;border-radius:10px;overflow:hidden;margin-bottom:8px;cursor:pointer;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative;transition:opacity .15s;}
+.vid-thumb:hover{opacity:.9;}
+.play-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;}
+.play-btn svg{color:#fff;margin-left:2px;}
+.vid-tag{position:absolute;top:8px;left:8px;background:var(--green-light);color:#fff;font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:4px;text-transform:uppercase;letter-spacing:.05em;}
+.vid-meta{margin-bottom:14px;}
+.vid-title{font-size:.8rem;font-weight:600;margin-bottom:2px;}
+.vid-dur{font-size:.75rem;color:var(--xsoft);}
+.vr-related a{font-size:.8rem;font-weight:600;color:var(--green);text-decoration:none;display:block;padding-top:10px;border-top:1px solid var(--border);cursor:pointer;}
+.vr-related a:hover{text-decoration:underline;}
+
+/* ─── COMING SOON ─── */
+.coming-soon-screen{max-width:500px;margin:80px auto;text-align:center;padding:32px;}
+.cs-icon{font-size:3rem;margin-bottom:16px;}
+.cs-title{font-size:1.25rem;font-weight:700;margin-bottom:8px;}
+.cs-desc{font-size:.9rem;color:var(--soft);line-height:1.6;margin-bottom:24px;}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .mod-article-wrap{grid-template-columns:1fr;}.video-rail{display:none;}
+  .article-wrap{grid-template-columns:1fr;}.article-sidebar{display:none;}
+  .cards-grid,.modules-grid{grid-template-columns:1fr 1fr;}
+  nav{padding:0 16px;}
+  .guides-body,.hub-body,.back-bar{padding-left:16px;padding-right:16px;}
+}
+@media(max-width:560px){
+  .cards-grid,.modules-grid{grid-template-columns:1fr;}
+  .hero h1{font-size:1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="go('home')">scope<span>.</span></div>
+  <div class="nav-links">
+    <a class="active" onclick="go('home')">Guides</a>
+    <a href="https://scope-carbon-tracking.base44.app/BusinessHome" target="_blank">Business</a>
+    <a href="https://scope-carbon-tracking.base44.app/Events" target="_blank">Events</a>
+    <a href="https://scope-carbon-tracking.base44.app/Suppliers" target="_blank">Suppliers</a>
+    <a href="https://scope-carbon-tracking.base44.app/Tasks" target="_blank">Tasks</a>
+  </div>
+  <a class="nav-cta" href="https://scope-carbon-tracking.base44.app" target="_blank">My Organization</a>
+</nav>
+
+<!-- ══ HOME ══ -->
+<div id="s-home" class="screen active">
+  <div class="hero">
+    <h1>How can we help you?</h1>
+    <div class="search-wrap">
+      <input type="text" placeholder="Search guides, e.g. 'how to invite a supplier'…">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    </div>
+  </div>
+  <div class="guides-body">
+    <div class="role-tabs">
+      <button class="role-tab active" id="t-org" onclick="setTab('org')">For Organisers</button>
+      <button class="role-tab" id="t-sup" onclick="setTab('sup')">For Suppliers</button>
+    </div>
+
+    <!-- ORGANISERS -->
+    <div id="c-org">
+      <div class="section-label">Getting Started</div>
+      <div class="cards-grid">
+        <div class="guide-card" onclick="go('getting-started')">
+          <div class="card-top"><div class="card-icon">🚀</div><span class="read-time">5 min read</span></div>
+          <div class="card-title">Getting Started with Scope</div>
+          <div class="card-desc">What Scope is, who it's for, and key concepts explained simply.</div>
+          <span class="card-link">Read guide →</span>
+        </div>
+        <div class="guide-card" onclick="go('create-event')">
+          <div class="card-top"><div class="card-icon">📅</div><span class="read-time">8 min read</span></div>
+          <div class="card-title">How to Create Your First Event</div>
+          <div class="card-desc">Step-by-step guide through all 4 sections of event creation.</div>
+          <span class="card-link">Read guide →</span>
+        </div>
+        <div class="guide-card" onclick="go('module-hub')">
+          <div class="card-top"><div class="card-icon">📦</div><span class="read-time">4 min read</span></div>
+          <div class="card-title">Understanding Modules</div>
+          <div class="card-desc">What each module tracks and which ones apply to your event.</div>
+          <span class="card-link">Read guide →</span>
+        </div>
+      </div>
+      <div class="section-label">Working with Suppliers</div>
+      <div class="cards-grid">
+        <div class="guide-card" onclick="go('invite-supplier')">
+          <div class="card-top"><div class="card-icon">✉️</div><span class="read-time">5 min read</span></div>
+          <div class="card-title">How to Invite a Supplier</div>
+          <div class="card-desc">Add a supplier, assign modules, set a due date and send the invite.</div>
+          <span class="card-link">Read guide →</span>
+        </div>
+        <div class="guide-card" onclick="go('review-data')">
+          <div class="card-top"><div class="card-icon">✅</div><span class="read-time">4 min read</span></div>
+          <div class="card-title">How to Review & Approve Data</div>
+          <div class="card-desc">Review what suppliers submitted, approve it or request changes.</div>
+          <span class="card-link">Read guide →</span>
+        </div>
+        <div class="guide-card" onclick="go('enter-data')">
+          <div class="card-top"><div class="card-icon">📝</div><span class="read-time">6 min read</span></div>
+          <div class="card-title">How to Enter Your Own Data</div>
+          <div class="card-desc">Fill in module data yourself — by weight, by bins, or by estimate.</div>
+          <span class="card-link">Read guide →</span>
+        </div>
+      </div>
+      <div class="section-label">Module Guides</div>
+      <div class="cards-grid">
+        <div class="guide-card" onclick="go('module-hub')">
+          <div class="card-top"><div class="card-icon">🗂️</div><span class="read-time">3 min read</span></div>
+          <div class="card-title">View All Module Guides</div>
+          <div class="card-desc">How to enter data for each of the 9 modules — with video walkthroughs.</div>
+          <span class="card-link">Browse modules →</span>
+        </div>
+        <div class="guide-card" onclick="go('mod-waste')">
+          <div class="card-top"><div class="card-icon">🗑️</div><span class="read-time">6 min read</span></div>
+          <div class="card-title">Waste Management Guide</div>
+          <div class="card-desc">General waste, food waste, segregated recycling — by weight or by bins.</div>
+          <span class="card-link">Read guide →</span>
+        </div>
+        <div class="guide-card" onclick="go('mod-energy')">
+          <div class="card-top"><div class="card-icon">⚡</div><span class="read-time">5 min read</span></div>
+          <div class="card-title">Energy & Water Guide</div>
+          <div class="card-desc">Electricity, gas, generators, and water consumption for your venue.</div>
+          <span class="card-link">Read guide →</span>
+        </div>
+      </div>
+      <div class="view-all"><a onclick="go('module-hub')">View all organiser guides →</a></div>
+    </div>
+
+    <!-- SUPPLIERS -->
+    <div id="c-sup" style="display:none">
+      <div class="section-label">Getting started as a supplier</div>
+      <div class="cards-grid">
+        <div class="guide-card" onclick="go('sup-invite')">
+          <div class="card-top"><div class="card-icon">📬</div><span class="read-time">5 min read</span></div>
+          <div class="card-title">I received an invite — what do I do?</div>
+          <div class="card-desc">Find the invite, review which modules are requested, and accept or decline.</div>
+          <span class="card-link">Read guide →</span>
+        </div>
+        <div class="guide-card" onclick="go('sup-submit')">
+          <div class="card-top"><div class="card-icon">📊</div><span class="read-time">5 min read</span></div>
+          <div class="card-title">How to submit your carbon data</div>
+          <div class="card-desc">Open your task, fill in data section by section, save draft, submit for review.</div>
+          <span class="card-link">Read guide →</span>
+        </div>
+        <div class="guide-card" onclick="go('sup-after')">
+          <div class="card-top"><div class="card-icon">🔄</div><span class="read-time">4 min read</span></div>
+          <div class="card-title">What happens after you submit?</div>
+          <div class="card-desc">Understand the review process — approved vs changes requested explained.</div>
+          <span class="card-link">Read guide →</span>
+        </div>
+      </div>
+      <div class="section-label">Managing your work</div>
+      <div class="cards-grid">
+        <div class="guide-card" onclick="go('sup-changes')">
+          <div class="card-top"><div class="card-icon">✏️</div><span class="read-time">4 min read</span></div>
+          <div class="card-title">How to respond to a change request</div>
+          <div class="card-desc">Find the request, edit your submission, and resubmit to the organiser.</div>
+          <span class="card-link">Read guide →</span>
+        </div>
+        <div class="guide-card" onclick="go('sup-tasks')">
+          <div class="card-top"><div class="card-icon">✔️</div><span class="read-time">3 min read</span></div>
+          <div class="card-title">Managing your supplier tasks</div>
+          <div class="card-desc">Use the Tasks page, filters, mark tasks complete, and add comments.</div>
+          <span class="card-link">Read guide →</span>
+        </div>
+      </div>
+      <div class="view-all"><a onclick="go('sup-invite')">View all supplier guides →</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ GETTING STARTED ══ -->
+<div id="s-getting-started" class="screen">
+  <div class="back-bar"><button class="back-btn" onclick="go('home')">← Back to Guides</button></div>
+  <div class="article-wrap">
+    <aside class="article-sidebar">
+      <div class="sb-heading">On this page</div>
+      <ul class="sb-nav">
+        <li><a class="active">What is Scope?</a></li>
+        <li><a>Who uses Scope?</a></li>
+        <li><a>Key concepts</a></li>
+        <li><a>Your first steps</a></li>
+      </ul>
+    </aside>
+    <div class="article-content">
+      <div class="crumb"><span onclick="go('home')">Guides</span><span class="crumb-sep">/</span><span onclick="go('home')">For Organisers</span><span class="crumb-sep">/</span><span>Getting Started with Scope</span></div>
+      <div class="atags"><span class="tag tag-green">For Organisers</span><span class="tag tag-grey">5 min read</span></div>
+      <h1 class="atitle">Getting Started with Scope</h1>
+      <p class="aintro">Scope is a carbon emissions tracking platform built for events. It helps you measure, manage, and report the environmental impact of your events — from energy and waste to supplier travel and catering.</p>
+      <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">What is Scope?</div><div class="step-desc">Scope lets you track carbon emissions across all aspects of your event. You collect data through <strong>modules</strong> (e.g. Waste Management, Energy & Water) either yourself or by inviting suppliers to submit their own data. The platform then calculates your total carbon footprint and breaks it down by Scope 1, 2, and 3 emissions.</div></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Who uses Scope?</div><div class="step-desc">There are three types of users: <strong>Org Admins</strong> (that's you — full access to create events and manage everything), <strong>Staff</strong> (team members you invite to help fill in module data), and <strong>Suppliers</strong> (external companies like caterers or AV suppliers who submit their own emissions data).</div></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Key concepts</div><div class="step-desc"><strong>Events</strong> are the top-level container — everything sits inside an event. <strong>Modules</strong> are the data categories (Waste, Energy, Travel etc.). <strong>Tasks</strong> are used to assign data entry to team members or suppliers. <strong>The Reporting Dashboard</strong> shows your final carbon footprint once modules are complete.</div><div class="tip-box">💡 <strong>Tip:</strong> You don't have to fill in all modules at once. Start with the ones most relevant to your event and add more later from the Event Dashboard.</div></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Your first steps</div><div class="step-desc">Start by creating your first event — this unlocks everything else. Go to <strong>Events</strong> in the top navigation and click <strong>+ Create Event</strong>. You'll be guided through a 4-step setup process.</div></div></div>
+      <div class="anav">
+        <button class="btn-out" onclick="go('home')">← Back to Guides</button>
+        <button class="btn-pri" onclick="go('create-event')">How to Create Your First Event →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CREATE EVENT ══ -->
+<div id="s-create-event" class="screen">
+  <div class="back-bar"><button class="back-btn" onclick="go('home')">← Back to Guides</button></div>
+  <div class="article-wrap">
+    <aside class="article-sidebar">
+      <div class="sb-heading">On this page</div>
+      <ul class="sb-nav">
+        <li><a class="active">Section 1 — Event Details</a></li>
+        <li><a>Section 2 — Venue Details</a></li>
+        <li><a>Section 3 — Dates</a></li>
+        <li><a>Section 4 — Modules</a></li>
+        <li><a>Section 5 — Suppliers</a></li>
+        <li><a>Section 6 — Your Team</a></li>
+      </ul>
+    </aside>
+    <div class="article-content">
+      <div class="crumb"><span onclick="go('home')">Guides</span><span class="crumb-sep">/</span><span onclick="go('home')">For Organisers</span><span class="crumb-sep">/</span><span>How to Create Your First Event</span></div>
+      <div class="atags"><span class="tag tag-green">For Organisers</span><span class="tag tag-grey">8 min read</span></div>
+      <h1 class="atitle">How to Create Your First Event</h1>
+      <p class="aintro">Creating an event in Scope is a 4-step process. Each section unlocks the next, so work through them in order. Go to <strong>Events</strong> in the top nav → click <strong>+ Create Event</strong> → select your event type (In-person, Hybrid, or Virtual) to begin.</p>
+      <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Section 1 — Event Details</div><div class="step-desc">Fill in: <strong>Industry/Sector</strong>, <strong>Event Name</strong>, <strong>Event Type</strong>, <strong>Total Attendees</strong>, and <strong>Currency</strong>. You can also enable estimated footprint, add a project job number, and attribute the event to a business location. Click <strong>SAVE & NEXT</strong>.</div><div class="tip-box">💡 <strong>Tip:</strong> Tick <em>'This is an estimate'</em> if you don't know the exact attendee count — you can update it later.</div></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Section 2 — Venue Details</div><div class="step-desc">Enter your venue name, type, and full address. <strong>Town/City and Postcode are required</strong> — the form will not proceed without them. Country defaults to United Kingdom. Click <strong>SAVE & NEXT</strong>.</div><div class="warn-box">⚠️ <strong>Common issue:</strong> If the form won't let you proceed, check the <strong>Postcode field</strong> — it's required and easy to miss.</div></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Section 3 — Dates</div><div class="step-desc">Enter your <strong>Build Start/End</strong>, <strong>Live Start/End</strong>, and <strong>Derig Start/End</strong> dates. The system automatically calculates your total hired days. Click <strong>SAVE & NEXT</strong>.</div></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Section 4 — Modules</div><div class="step-desc">Toggle on the modules that apply to your event (e.g. Waste Management, Energy & Water, Production & Build). At least one module is required. Click <strong>SAVE & NEXT</strong>.</div></div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-body"><div class="step-title">Section 5 — Your Suppliers (optional)</div><div class="step-desc">Assign suppliers to specific modules here. Click <strong>+ Assign Supplier</strong>, search for the company, select modules, and set a due date.</div><div class="warn-box">⚠️ <strong>Important:</strong> Invitations are sent <strong>immediately</strong> when you click Assign — not when you save the event. Don't assign until you're ready.</div></div></div>
+      <div class="step"><div class="step-num">6</div><div class="step-body"><div class="step-title">Section 6 — Your Team (optional)</div><div class="step-desc">Assign internal team members to specific modules with due dates. They'll get access to fill in that section. Click <strong>GO TO EVENT DASHBOARD</strong> to finish.</div><div class="tip-box">💡 You can always add/remove modules and assign suppliers later from the Event Dashboard.</div></div></div>
+      <div class="anav">
+        <button class="btn-out" onclick="go('getting-started')">← Getting Started</button>
+        <button class="btn-pri" onclick="go('module-hub')">Understanding Modules →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ INVITE SUPPLIER ══ -->
+<div id="s-invite-supplier" class="screen">
+  <div class="back-bar"><button class="back-btn" onclick="go('home')">← Back to Guides</button></div>
+  <div class="article-wrap">
+    <aside class="article-sidebar">
+      <div class="sb-heading">On this page</div>
+      <ul class="sb-nav">
+        <li><a class="active">During event creation</a></li>
+        <li><a>From a module page</a></li>
+        <li><a>What the supplier sees</a></li>
+        <li><a>Managing invitations</a></li>
+      </ul>
+    </aside>
+    <div class="article-content">
+      <div class="crumb"><span onclick="go('home')">Guides</span><span class="crumb-sep">/</span><span onclick="go('home')">For Organisers</span><span class="crumb-sep">/</span><span>How to Invite a Supplier</span></div>
+      <div class="atags"><span class="tag tag-green">For Organisers</span><span class="tag tag-grey">5 min read</span></div>
+      <h1 class="atitle">How to Invite a Supplier</h1>
+      <p class="aintro">Suppliers are external companies (caterers, AV teams, logistics firms etc.) who submit their own emissions data. You can invite them during event creation or at any time from a module page.</p>
+      <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">During event creation</div><div class="step-desc">In <strong>Section 3 — Your Suppliers</strong>, click <strong>+ Assign Supplier</strong>. Search for the company name, select the contact, tick which modules you need data for, set a <strong>submission due date</strong>, and optionally add instructions in the "What's required" field.</div><div class="warn-box">⚠️ Invitations are sent <strong>immediately</strong> when you click Assign — not when you finish creating the event.</div></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">From a module page</div><div class="step-desc">Go to any module (e.g. Energy & Water) → click <strong>Invite Supplier</strong> button (top right). Search for the company, select contact, tick modules required, and set the due date. Click <strong>Assign Supplier</strong>.</div><div class="tip-box">💡 <strong>Note:</strong> The "What's required" text area is only available during event creation — not in the module invite modal.</div></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">What the supplier sees</div><div class="step-desc">The supplier receives an email immediately. They log in to Scope and see the invitation in their <strong>Invitations</strong> page. They can accept or decline. Once accepted, they get access to the module to fill in their data.</div></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Tracking supplier status</div><div class="step-desc">Go to <strong>Suppliers</strong> in the top nav to see all your supplier contacts and their latest task status. Click <strong>Open →</strong> on any supplier to see their full activity log — Invited, Accepted, Submitted, Approved.</div></div></div>
+      <div class="anav">
+        <button class="btn-out" onclick="go('create-event')">← Create Event</button>
+        <button class="btn-pri" onclick="go('review-data')">How to Review Data →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ REVIEW DATA ══ -->
+<div id="s-review-data" class="screen">
+  <div class="back-bar"><button class="back-btn" onclick="go('home')">← Back to Guides</button></div>
+  <div class="article-wrap">
+    <aside class="article-sidebar">
+      <div class="sb-heading">On this page</div>
+      <ul class="sb-nav">
+        <li><a class="active">Getting notified</a></li>
+        <li><a>Viewing the submission</a></li>
+        <li><a>Approving data</a></li>
+        <li><a>Requesting changes</a></li>
+      </ul>
+    </aside>
+    <div class="article-content">
+      <div class="crumb"><span onclick="go('home')">Guides</span><span class="crumb-sep">/</span><span onclick="go('home')">For Organisers</span><span class="crumb-sep">/</span><span>How to Review & Approve Data</span></div>
+      <div class="atags"><span class="tag tag-green">For Organisers</span><span class="tag tag-grey">4 min read</span></div>
+      <h1 class="atitle">How to Review & Approve Data</h1>
+      <p class="aintro">When a supplier submits their module data, you'll be notified to review it. You can approve it or send it back with a request for changes.</p>
+      <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Getting notified</div><div class="step-desc">When a supplier submits data, you'll see a notification in the bell icon (top nav). The notification reads: <strong>"[Supplier] submitted [Module] data — ready for your review."</strong> Click the bell to see all notifications, or click directly to go to the module.</div><div class="tip-box">💡 <strong>Tip:</strong> Make sure <strong>Supplier Updates</strong> is turned on in your Profile → Notifications — it's off by default.</div></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Viewing the submission</div><div class="step-desc">Go to the relevant module in your event (e.g. Energy & Water). Click the <strong>SUPPLIERS</strong> tab — you'll see each supplier's submission with their data. Click the supplier's name to expand their submission.</div></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Approving data</div><div class="step-desc">If the data looks correct, click <strong>Approve</strong>. The supplier will be notified that their data has been approved and it will be included in your module totals and reporting dashboard.</div></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Requesting changes</div><div class="step-desc">If something looks wrong, click <strong>Request Changes</strong>. The supplier will be notified and can log back in, edit their submission, and resubmit. You'll receive another notification when they resubmit.</div></div></div>
+      <div class="anav">
+        <button class="btn-out" onclick="go('invite-supplier')">← Invite a Supplier</button>
+        <button class="btn-pri" onclick="go('enter-data')">How to Enter Your Own Data →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ENTER OWN DATA ══ -->
+<div id="s-enter-data" class="screen">
+  <div class="back-bar"><button class="back-btn" onclick="go('home')">← Back to Guides</button></div>
+  <div class="article-wrap">
+    <aside class="article-sidebar">
+      <div class="sb-heading">On this page</div>
+      <ul class="sb-nav">
+        <li><a class="active">Opening a module</a></li>
+        <li><a>Choosing entry method</a></li>
+        <li><a>Saving vs completing</a></li>
+        <li><a>Marking complete</a></li>
+      </ul>
+    </aside>
+    <div class="article-content">
+      <div class="crumb"><span onclick="go('home')">Guides</span><span class="crumb-sep">/</span><span onclick="go('home')">For Organisers</span><span class="crumb-sep">/</span><span>How to Enter Your Own Data</span></div>
+      <div class="atags"><span class="tag tag-green">For Organisers</span><span class="tag tag-grey">6 min read</span></div>
+      <h1 class="atitle">How to Enter Your Own Data</h1>
+      <p class="aintro">You can enter emissions data directly without inviting a supplier. This is common for modules where your own team has the data — like Production & Build, Staff Travel, or Guest Travel.</p>
+      <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Opening a module</div><div class="step-desc">From your <strong>Event Dashboard</strong>, click <strong>Enter Data →</strong> on any module card. The module opens with a <strong>My Data</strong> tab — this is where you enter your own data (separate from any supplier data).</div></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Choosing your entry method</div><div class="step-desc">Different modules offer different entry methods. For example, Waste Management offers <strong>By Weight</strong> or <strong>By Bins</strong>. Guest Travel offers <strong>Actual</strong> (real data) or <strong>Estimate</strong> (based on attendee numbers). Choose the method that best matches what data you have available.</div></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Adding rows and saving</div><div class="step-desc">Click <strong>+ Add Item</strong> or <strong>+ Add Row</strong> to add entries. Fill in the required fields. Click <strong>Save Data</strong> at any point to save your progress — you can come back and edit later without losing anything.</div><div class="tip-box">💡 Save Data saves a draft. Your data is stored but the module stays open for editing.</div></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Marking a module complete</div><div class="step-desc">When all data is entered, click <strong>Mark Complete</strong>. The module status changes to <strong>Complete</strong> (green) on the Event Dashboard. Once all modules are complete, you can click <strong>See Results</strong> to view your full carbon footprint report.</div></div></div>
+      <div class="anav">
+        <button class="btn-out" onclick="go('review-data')">← Review & Approve Data</button>
+        <button class="btn-pri" onclick="go('module-hub')">Browse Module Guides →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODULE HUB ══ -->
+<div id="s-module-hub" class="screen">
+  <div class="back-bar"><button class="back-btn" onclick="go('home')">← Back to Guides</button></div>
+  <div class="hub-body">
+    <div class="hub-crumb"><span onclick="go('home')">Guides</span><span>/</span><span onclick="go('home')">For Organisers</span><span>/</span><span>Module Guides</span></div>
+    <h1 class="hub-title">Module guides</h1>
+    <p class="hub-sub">How to enter data for each module. Each guide covers data entry, emission factors, and tips.</p>
+    <div class="modules-grid">
+      <div class="mod-card" onclick="go('mod-waste')">
+        <div class="mod-icon-wrap"><div class="mod-icon" style="background:#FEF3C7">🗑️</div><div class="mod-name">Waste Management</div><span class="most-common">Most common</span></div>
+        <div class="mod-desc">General waste, food waste, segregated recycling</div>
+        <div class="mod-footer"><span class="mod-link">Read guide →</span><span class="incl-video">▶ Includes video</span></div>
+      </div>
+      <div class="mod-card" onclick="go('mod-energy')">
+        <div class="mod-icon-wrap"><div class="mod-icon" style="background:#DBEAFE">⚡</div><div class="mod-name">Energy & Water</div></div>
+        <div class="mod-desc">Electricity, gas, generators, water consumption</div>
+        <div class="mod-footer"><span class="mod-link">Read guide →</span><span class="incl-video">▶ Includes video</span></div>
+      </div>
+      <div class="mod-card" onclick="go('mod-graphics')">
+        <div class="mod-icon-wrap"><div class="mod-icon" style="background:#FEE2E2">🖨️</div><div class="mod-name">Graphics & Print</div></div>
+        <div class="mod-desc">Banners, signage, printed materials, merchandise</div>
+        <div class="mod-footer"><span class="mod-link">Read guide →</span><span class="incl-video">▶ Includes video</span></div>
+      </div>
+      <div class="mod-card" onclick="go('mod-guest')">
+        <div class="mod-icon-wrap"><div class="mod-icon" style="background:#FCE7F3">🚗</div><div class="mod-name">Guest Travel</div></div>
+        <div class="mod-desc">Attendee transport, accommodation, commuting</div>
+        <div class="mod-footer"><span class="mod-link">Read guide →</span><span class="incl-video">▶ Includes video</span></div>
+      </div>
+      <div class="mod-card" onclick="go('mod-logistics')">
+        <div class="mod-icon-wrap"><div class="mod-icon" style="background:#D1FAE5">🚚</div><div class="mod-name">Event Logistics</div></div>
+        <div class="mod-desc">Supplier deliveries, production transport, freight</div>
+        <div class="mod-footer"><span class="mod-link">Read guide →</span><span class="incl-video">▶ Includes video</span></div>
+      </div>
+      <div class="mod-card" onclick="go('mod-production')">
+        <div class="mod-icon-wrap"><div class="mod-icon" style="background:#F3F4F6">🏗️</div><div class="mod-name">Production & Build</div></div>
+        <div class="mod-desc">Stage build, rigging, set design, site setup</div>
+        <div class="mod-footer"><span class="mod-link">Read guide →</span><span class="incl-video">▶ Includes video</span></div>
+      </div>
+      <div class="mod-card" onclick="go('mod-catering')">
+        <div class="mod-icon-wrap"><div class="mod-icon" style="background:#FEE2E2">🍽️</div><div class="mod-name">Catering</div></div>
+        <div class="mod-desc">Food sourcing, beverages, catering supplier data</div>
+        <div class="mod-footer"><span class="mod-link">Read guide →</span><span class="incl-video">▶ Includes video</span></div>
+      </div>
+      <div class="mod-card" onclick="go('mod-staff')">
+        <div class="mod-icon-wrap"><div class="mod-icon" style="background:#D1FAE5">✈️</div><div class="mod-name">Staff Travel</div></div>
+        <div class="mod-desc">Crew and staff accommodation, travel to site</div>
+        <div class="mod-footer"><span class="mod-link">Read guide →</span><span class="incl-video">▶ Includes video</span></div>
+      </div>
+      <div class="mod-card coming-soon">
+        <div class="mod-icon-wrap"><div class="mod-icon" style="background:#EDE9FE">💻</div><div class="mod-name">Online & Hybrid</div><span class="coming-pill">Coming soon</span></div>
+        <div class="mod-desc">Streaming, virtual attendance, platform energy</div>
+        <div class="mod-footer"><span style="font-size:.8rem;color:var(--xsoft)">Not yet available</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODULE ARTICLES ══ -->
+<script>
+var MODULE_DATA = {
+  'mod-waste': {
+    name:'Waste Management', icon:'🗑️', time:'6 min read', tags:['Organisers & Suppliers'],
+    intro:'The Waste Management module tracks all waste produced at your event — general waste, food waste, and segregated recyclables. Enter data by weight, by bin count, or estimate from attendee numbers.',
+    steps:[
+      {t:'Open the Waste Management module',d:'From your event dashboard, click the <strong>Waste Management</strong> module card. If the status shows \'Not Started\', click <strong>Enter Data</strong> to begin. You\'ll see three categories in the left sidebar: General Waste, Food Waste, and Segregated Waste.'},
+      {t:'Choose your waste category',d:'Select from <strong>General Waste</strong> (mixed/residual), <strong>Food Waste</strong> (food scraps & organic), or <strong>Segregated Waste</strong> (recycling & composting). You can enter data for multiple categories in one session.'},
+      {t:'Select your data entry method',d:'Choose <strong>Actual</strong> (you have real data) or <strong>Estimate</strong> (uses attendee numbers). Within Actual, choose <strong>By Weight</strong> (enter total kg or tonnes) or <strong>By Bins</strong> (enter bin sizes and counts).',tip:{type:'tip',text:'By Bins is the most common method. You\'ll need the bin size (e.g. 240L) AND how many bins were used. Both fields are required.'}},
+      {t:'Do you know the landfill split?',d:'You\'ll be asked whether you know the landfill split. Select <strong>Yes, I know it</strong> to enter exact percentages, or <strong>No, use default</strong> to use standard industry figures.'},
+      {t:'Save draft or mark complete',d:'Click <strong>Save</strong> to save your progress at any time. When all categories are complete, click <strong>Mark Complete</strong> to finalise the module.',tip:{type:'warn',text:'If you\'re a supplier, use <strong>Submit for Approval</strong> — not just Save — to send your data to the organiser for review.'}}
+    ],
+    videos:[{t:'Waste Module Walkthrough',d:'Full module walkthrough — 3 mins'},{t:'By Weight vs By Bins',d:'Choosing your entry method — 1 min 48 secs'}],
+    related:[{t:'How to invite a supplier',s:'invite-supplier'},{t:'Reviewing supplier data',s:'review-data'}],
+    prev:{t:'← Module Hub',s:'module-hub'}, next:{t:'Energy & Water →',s:'mod-energy'}
+  },
+  'mod-energy': {
+    name:'Energy & Water', icon:'⚡', time:'5 min read', tags:['Organisers & Suppliers'],
+    intro:'The Energy & Water module tracks all electricity, gas, generator fuel, and water used at your event. Work through each section in the left sidebar.',
+    steps:[
+      {t:'Open the Energy & Water module',d:'From your event dashboard click <strong>Energy & Water → Enter Data</strong>. You\'ll see four sections in the left sidebar: Main Electricity, Main Gas, Temporary Power, and Event Water.'},
+      {t:'Main Electricity',d:'Select <strong>Main Electricity</strong> in the sidebar. You\'ll be asked: <strong>Does your venue use electricity?</strong> — Yes or No. If Yes, continue to Step 2 where you enter your electricity setup details and consumption data.'},
+      {t:'Main Gas',d:'Select <strong>Main Gas</strong>. Enter details about natural gas and heating used at the venue — source type and total consumption in kWh or m³.'},
+      {t:'Temporary Power',d:'Select <strong>Temporary Power</strong> for any generators or temporary electrical setups at the event. Enter fuel type, generator size, and hours of operation.',tip:{type:'warn',text:'Drivers and equipment on generators should only be entered here — not also under Event Logistics — to avoid double counting.'}},
+      {t:'Event Water',d:'Select <strong>Event Water</strong> to track mains water and bottled water consumption. Enter totals in litres or m³.'},
+      {t:'Invite a supplier or mark complete',d:'If a venue supplier is submitting this data, click <strong>Invite Supplier</strong>. Otherwise, once all four sections are complete, click <strong>Mark Complete</strong>.'}
+    ],
+    videos:[{t:'Energy & Water Walkthrough',d:'Full module walkthrough — 4 mins'},{t:'Understanding Scope 1, 2 & 3',d:'Where energy emissions sit — 2 mins'}],
+    related:[{t:'How to invite a supplier',s:'invite-supplier'},{t:'Reviewing supplier data',s:'review-data'}],
+    prev:{t:'← Waste Management',s:'mod-waste'}, next:{t:'Graphics & Print →',s:'mod-graphics'}
+  },
+  'mod-graphics': {
+    name:'Graphics & Print', icon:'🖨️', time:'5 min read', tags:['Organisers & Suppliers'],
+    intro:'The Graphics & Print module tracks the environmental impact of all printed and graphic materials for your event — including signage, banners, branded print, and packaging.',
+    steps:[
+      {t:'Choose your entry method',d:'The module offers two methods: <strong>Material Method</strong> (default) — enter item name, category, material type, size in m², and weight in gsm. <strong>Spend Based</strong> — enter item name, category, and purchase or hire cost in £.',tip:{type:'warn',text:'Hired items CANNOT use Material Method. If an item was hired, add it under Spend Based using the hire cost instead.'}},
+      {t:'Material Method — adding items',d:'Click <strong>+ Add Item</strong>. Fill in: Item Name, Category, Sub Category, Material, Size m², Material Weight gsm (click "What\'s GSM?" if unsure), Quantity, and Reuse Status. Total Weight kg is calculated automatically.'},
+      {t:'Spend Based — adding items',d:'Switch to the <strong>Spend Based</strong> tab. Click <strong>+ Add Item</strong>. Fill in: Item Name, Category, Sub Category, Material type, whether it was <strong>Purchased or Hired</strong>, Quantity, and Unit Price. Total £ is calculated automatically.'},
+      {t:'Reuse Status and Packaging',d:'For each item, set the Reuse Status (e.g. "Single use", "Returned to supplier", "Reused") and Item Packaging (optional). These factors affect your emission calculations.'},
+      {t:'Save and complete',d:'Click <strong>Save Data</strong> to save your progress. When all items are entered, click <strong>Mark Complete</strong>.'}
+    ],
+    videos:[{t:'Graphics & Print Walkthrough',d:'Full module walkthrough — 3 mins 30 secs'},{t:'Material Method vs Spend Based',d:'Which method to use — 1 min 30 secs'}],
+    related:[{t:'How to invite a supplier',s:'invite-supplier'},{t:'Production & Build guide',s:'mod-production'}],
+    prev:{t:'← Energy & Water',s:'mod-energy'}, next:{t:'Guest Travel →',s:'mod-guest'}
+  },
+  'mod-guest': {
+    name:'Guest Travel & Accommodation', icon:'🚗', time:'6 min read', tags:['Organisers & Suppliers'],
+    intro:'The Guest Travel module records travel and accommodation for all guests and attendees at your event. You can enter actual travel data or use an estimate based on attendee numbers.',
+    steps:[
+      {t:'Choose Actual or Estimate',d:'At the top of the module, toggle between <strong>Actual</strong> (you have real travel data) and <strong>Estimate</strong> (system calculates from attendee numbers and typical patterns). Only the Actual method counts toward your dashboard totals.',tip:{type:'tip',text:'Use Actual if you have travel surveys or ticketing data. Use Estimate if you only know total attendee numbers.'}},
+      {t:'Travel (Excl. Flights) tab',d:'Click <strong>+ Add Row</strong>. Enter: Guest Name (optional), Vehicle Type (Car, Van, Bus, Train etc.), Engine Type (Petrol, Diesel, Electric etc.), One Way Trips, Additional Travellers, Start Location, and End Location. Distance is calculated automatically. Toggle between miles and km.'},
+      {t:'Bulk Upload',d:'If you have many guests, click <strong>Bulk Upload</strong> to upload a CSV file. Download the template, fill it in, and re-upload.'},
+      {t:'Flights tab',d:'Switch to the <strong>Flights</strong> tab to enter any guests travelling by air. Enter departure airport, destination airport, class, and number of passengers.'},
+      {t:'Accommodation tab',d:'Switch to <strong>Accommodation</strong> to enter hotel stays. Enter hotel name or location, number of room nights, and star rating if known.'},
+      {t:'Save and complete',d:'Click <strong>Save Data</strong> to save progress. Click <strong>Mark Complete</strong> when done.'}
+    ],
+    videos:[{t:'Guest Travel Walkthrough',d:'Full module walkthrough — 4 mins'},{t:'Using Bulk Upload',d:'Upload CSV data — 1 min 20 secs'}],
+    related:[{t:'Staff Travel guide',s:'mod-staff'},{t:'Event Logistics guide',s:'mod-logistics'}],
+    prev:{t:'← Graphics & Print',s:'mod-graphics'}, next:{t:'Event Logistics →',s:'mod-logistics'}
+  },
+  'mod-logistics': {
+    name:'Event Logistics & Supplier Travel', icon:'🚚', time:'5 min read', tags:['Organisers & Suppliers'],
+    intro:'The Event Logistics module records logistics, transport, and travel for your suppliers — including delivery vehicles, freight, team travel, flights, and accommodation.',
+    steps:[
+      {t:'Open the Event Logistics module',d:'From your event dashboard, click <strong>Event Logistics & Supplier Travel → Enter Data</strong>. You\'ll see six category tabs: Logistics, Dedicated Couriers, Overseas Freight, Team Travel, Flights, and Accommodation.'},
+      {t:'Logistics tab',d:'Click <strong>+ Add Row</strong>. Enter: Supplier/Item name (optional), Vehicle Type (Van Small, Van Large, HGV etc.), Engine Type (Petrol, Diesel), Trips, Start Location, End Location, and Distance. Toggle between miles and km. Event Team Count tracks how many staff travelled on logistics vehicles.',tip:{type:'warn',text:'Drivers and staff logged under Logistics should NOT also be added under Team Travel — this would cause double counting.'}},
+      {t:'Dedicated Couriers',d:'Switch to the <strong>Dedicated Couriers</strong> tab for courier and specialist delivery services. Enter courier company, vehicle type, distance, and number of trips.'},
+      {t:'Overseas Freight',d:'Switch to <strong>Overseas Freight</strong> for any international shipments. Enter shipping method (Air, Sea, Road), origin, destination, and weight in kg.'},
+      {t:'Team Travel, Flights & Accommodation',d:'Complete the remaining three tabs for any supplier team members who travelled to the event — road travel, flights, and hotel stays.'},
+      {t:'Invite a supplier or complete',d:'If your logistics supplier is entering this data themselves, click <strong>Invite Supplier</strong>. Otherwise click <strong>Mark Complete</strong> when done.'}
+    ],
+    videos:[{t:'Event Logistics Walkthrough',d:'Full module walkthrough — 4 mins'},{t:'Logistics vs Team Travel',d:'Avoiding double counting — 1 min'}],
+    related:[{t:'How to invite a supplier',s:'invite-supplier'},{t:'Staff Travel guide',s:'mod-staff'}],
+    prev:{t:'← Guest Travel',s:'mod-guest'}, next:{t:'Production & Build →',s:'mod-production'}
+  },
+  'mod-production': {
+    name:'Production & Build', icon:'🏗️', time:'6 min read', tags:['Organisers & Suppliers'],
+    intro:'The Production & Build module tracks all hired, purchased, and bespoke production items for your event — from furniture and AV equipment to stage structures and props.',
+    steps:[
+      {t:'Select your categories',d:'At the top of the module, click to select which categories apply: Furniture Hire, AV & Sound Hire, Stage Hire, Flooring Hire, Bespoke/Custom Builds, Entertainment, Cutlery & Serveware, Linen Hire, Prop Hire, Kitchen Hire, Floral Hire, Event Structure Hire, or Gifts & Misc. You can select multiple.'},
+      {t:'Add items',d:'Click <strong>+ Add Item</strong>. Fill in: Item Description, Category, Quantity, Unit Price £, and whether it was <strong>Purchased or Hired</strong>. Also set the Reuse Status (e.g. "Hired – Reuse (Returns to stock)") and Item Packaging if applicable.',tip:{type:'tip',text:'Hired items use a rental emission factor. Purchased items use a product-specific emission factor. The distinction matters for accuracy.'}},
+      {t:'Review totals',d:'As you add items, the Total £ column calculates automatically. The total kgCO₂e updates in the top right corner.'},
+      {t:'Invite a supplier',d:'If a production or staging supplier is providing this data, click <strong>Invite Supplier</strong> to send them a data request.'},
+      {t:'Save and complete',d:'Click <strong>Save Data</strong> to save progress. Click <strong>Mark Complete</strong> when all items are entered.'}
+    ],
+    videos:[{t:'Production & Build Walkthrough',d:'Full module walkthrough — 3 mins 30 secs'},{t:'Hire vs Purchase Emission Factors',d:'Understanding the difference — 1 min 15 secs'}],
+    related:[{t:'Graphics & Print guide',s:'mod-graphics'},{t:'How to invite a supplier',s:'invite-supplier'}],
+    prev:{t:'← Event Logistics',s:'mod-logistics'}, next:{t:'Catering →',s:'mod-catering'}
+  },
+  'mod-catering': {
+    name:'Catering', icon:'🍽️', time:'5 min read', tags:['Organisers & Suppliers'],
+    intro:'The Catering module tracks the environmental impact of all food and drink served at your event. You can use preset menus for quick estimation or enter actual menu data.',
+    steps:[
+      {t:'Choose Food or Drinks',d:'The module has two tabs: <strong>Food</strong> and <strong>Drinks</strong>. Start with Food. Select whether you\'re entering data for <strong>All Days</strong> (same menu throughout) or <strong>Separate Days</strong> (different menus per day).',tip:{type:'warn',text:'Choose All Days vs Separate Days carefully before you start entering data — changing it later will reset your entries.'}},
+      {t:'Choose Estimate or Actual',d:'Toggle between <strong>Estimate</strong> (uses Covers count with preset dietary splits) and <strong>Actual</strong> (you enter exact menu items and quantities).'},
+      {t:'Using presets',d:'Click a preset to quickly populate dietary split percentages: <strong>Standard UK</strong>, <strong>Plant-forward</strong>, <strong>No red meat</strong>, <strong>Veg-heavy</strong>, or <strong>Custom</strong>. Click <strong>Apply to all rows</strong> to apply your preset across all courses.'},
+      {t:'Add rows',d:'Click <strong>+ Add Row</strong>. Fill in: Course (Breakfast, Lunch, Dinner, Snacks etc.), Covers (number of servings), Service Style, and dietary split percentages (R%=Red meat, W%=White meat, F%=Fish, Veg%, Vn%=Vegan).'},
+      {t:'Drinks tab',d:'Switch to the <strong>Drinks</strong> tab and repeat the process for beverages.'},
+      {t:'Save and complete',d:'Click <strong>Save Data</strong> to save progress. Click <strong>Mark Complete</strong> when done.'}
+    ],
+    videos:[{t:'Catering Module Walkthrough',d:'Full module walkthrough — 4 mins'},{t:'Using Menu Presets',d:'Quick setup with presets — 1 min 30 secs'}],
+    related:[{t:'How to invite a supplier',s:'invite-supplier'},{t:'Waste Management guide',s:'mod-waste'}],
+    prev:{t:'← Production & Build',s:'mod-production'}, next:{t:'Staff Travel →',s:'mod-staff'}
+  },
+  'mod-staff': {
+    name:'Staff Travel & Accommodation', icon:'✈️', time:'5 min read', tags:['Organisers & Suppliers'],
+    intro:'The Staff Travel module records travel and accommodation for staff employed by or representing the event host — not supplier teams or guests (those have their own modules).',
+    steps:[
+      {t:'Who to include here',d:'Enter data for <strong>your own staff only</strong> — the event host\'s team. If you\'re an event management company working for a client, enter the <strong>client\'s staff</strong> here, not your agency team. Do NOT include supplier teams or attendees.',tip:{type:'warn',text:'Staff in Company Owned Vehicles should NOT also be added under Travel (Excl. Flights) — this causes double counting.'}},
+      {t:'Company Owned Vehicles tab',d:'Click <strong>+ Add Row</strong>. Enter: Staff Name/ID, Vehicle Type, Engine Type, number of Trips, Start date, End date, and Distance. Total Distance is calculated automatically.'},
+      {t:'Travel (Excl. Flights) tab',d:'Switch to <strong>Travel (Excl. Flights)</strong> for any other road or rail travel not covered by company vehicles. Enter: Staff Name, Vehicle/Transport Type, Engine Type, Start Location, End Location, and Distance.'},
+      {t:'Flights tab',d:'Switch to <strong>Flights</strong> for any air travel. Enter departure and destination airports, cabin class, and number of staff.'},
+      {t:'Accommodation tab',d:'Switch to <strong>Accommodation</strong> for hotel stays. Enter hotel name or city, number of nights, and number of staff.'},
+      {t:'Save and complete',d:'Click <strong>Save Data</strong> to save progress. Click <strong>Mark Complete</strong> when done.'}
+    ],
+    videos:[{t:'Staff Travel Walkthrough',d:'Full module walkthrough — 3 mins'},{t:'Staff vs Guest vs Supplier Travel',d:'Understanding the three modules — 1 min 30 secs'}],
+    related:[{t:'Guest Travel guide',s:'mod-guest'},{t:'Event Logistics guide',s:'mod-logistics'}],
+    prev:{t:'← Catering',s:'mod-catering'}, next:{t:'← Module Hub',s:'module-hub'}
+  }
+};
+
+// ── SUPPLIER ARTICLES ──
+var SUP_ARTICLES = {
+  'sup-invite': {
+    title:'I received an invite — what do I do?',
+    time:'5 min read',
+    intro:'When an organiser invites you to submit carbon data for their event, you\'ll receive an email from Scope. Here\'s what to do next.',
+    steps:[
+      {t:'Check your email',d:'Look for an email from Scope — the subject will say you\'ve been invited to submit data for an event. Click the link in the email to go to Scope.'},
+      {t:'Log in and find your invitation',d:'Log in to Scope. Go to <strong>Invitations</strong> in the left sidebar. Under the <strong>Awaiting response</strong> tab, you\'ll see the invitation card showing: the organiser\'s name, the event name, which modules you\'ve been asked to fill in, and the submission due date.'},
+      {t:'Accept the invitation',d:'Click <strong>Accept</strong> on the invitation card. It will move to the <strong>Accepted</strong> tab. The organiser will be notified that you\'ve accepted.',tip:{type:'tip',text:'If you\'re unable to provide the data, click Decline — the organiser will be notified and can reassign the task.'}},
+      {t:'Find your event',d:'Go to <strong>Events</strong> in the sidebar. You\'ll see the event listed as Active. Click it to open the Supplier Event Detail page — here you can see all the modules assigned to you and their due dates.'},
+      {t:'Go to your module',d:'Click <strong>Go to Module →</strong> next to any module with a <strong>Pending</strong> status. This opens the data entry page where you can start filling in your submission.'}
+    ],
+    prev:{t:'← Back to Supplier Guides',s:'home',tab:'sup'}, next:{t:'How to Submit Your Data →',s:'sup-submit'}
+  },
+  'sup-submit': {
+    title:'How to submit your carbon data',
+    time:'5 min read',
+    intro:'Once you\'ve accepted an invitation, you\'ll need to enter and submit your emissions data for the assigned modules. This guide walks you through the full process.',
+    steps:[
+      {t:'Open your module',d:'Go to <strong>Events</strong> in the sidebar → click your event → click <strong>Go to Module →</strong> next to the module you need to complete. Alternatively, go to <strong>Tasks</strong> → click <strong>Open task</strong> → click the <strong>Module link</strong> in the task panel.',tip:{type:'warn',text:'Clicking "Mark as Complete" in the Tasks panel does NOT submit your data to the organiser. You must click Submit for Approval inside the module itself.'}},
+      {t:'Fill in your data',d:'Work through each category tab in the module (e.g. Logistics, Team Travel, Flights, Accommodation for the Event Logistics module). Click <strong>+ Add Row</strong> to add entries. Fill in the required fields — vehicle types, distances, fuel types etc.'},
+      {t:'Save your progress',d:'Click <strong>Save Data</strong> at any point to save your work as a draft. You can close the page and come back later — your data will be saved.',tip:{type:'tip',text:'Save Data saves a draft and does NOT send anything to the organiser. You can save as many times as you need.'}},
+      {t:'Submit for approval',d:'When all your data is entered and you\'re confident it\'s correct, click <strong>Submit for Approval</strong> (dark green button, bottom right). This sends your data to the organiser for review.'},
+      {t:'Wait for the organiser\'s review',d:'You\'ll receive a notification when the organiser approves your data or requests changes. If changes are requested, you\'ll need to edit and resubmit.'}
+    ],
+    prev:{t:'← I received an invite',s:'sup-invite'}, next:{t:'What happens after you submit? →',s:'sup-after'}
+  },
+  'sup-after': {
+    title:'What happens after you submit?',
+    time:'4 min read',
+    intro:'After clicking Submit for Approval, your data goes to the organiser for review. Here\'s what to expect.',
+    steps:[
+      {t:'You\'ll receive a confirmation notification',d:'After submitting, you\'ll see a notification confirming your submission was received. Your module status changes to <strong>Submitted</strong>.'},
+      {t:'The organiser reviews your data',d:'The organiser can see your submission under the SUPPLIERS tab in the module. They\'ll check the data and either approve it or request changes. This can take a few days depending on their timeline.'},
+      {t:'If your data is approved',d:'You\'ll receive a notification: <strong>"[Event] · Your [Module] submission has been approved."</strong> Your data is now included in the event\'s carbon footprint total. No further action needed.',tip:{type:'tip',text:'Check your Notifications page for updates — the bell icon in the top right shows your unread count.'}},
+      {t:'If changes are requested',d:'You\'ll receive a notification that the organiser has requested changes. Go back to the module, review any comments, edit your data, and click <strong>Submit for Approval</strong> again. The organiser will be notified of your resubmission.'}
+    ],
+    prev:{t:'← How to Submit Data',s:'sup-submit'}, next:{t:'Responding to Change Requests →',s:'sup-changes'}
+  },
+  'sup-changes': {
+    title:'How to respond to a change request',
+    time:'4 min read',
+    intro:'If an organiser isn\'t satisfied with your submission, they can request changes. Here\'s how to find the request, make edits, and resubmit.',
+    steps:[
+      {t:'Check your notifications',d:'You\'ll receive a notification when changes are requested. Go to <strong>Notifications</strong> in the sidebar. Look for a notification about your module. Your task status will also change to <strong>Changes Requested</strong>.'},
+      {t:'Open the module',d:'Go to <strong>Events → your event → Go to Module →</strong>. Alternatively, go to <strong>Tasks → Open task → click the Module link</strong> in the task panel.'},
+      {t:'Review the organiser\'s feedback',d:'Look for any comments left by the organiser — these may appear in the task panel comments section. Review which data needs to be corrected.'},
+      {t:'Edit your data',d:'Make the necessary changes to your entries. Add, edit, or remove rows as needed. Double-check all fields are correct.'},
+      {t:'Resubmit for approval',d:'Click <strong>Submit for Approval</strong> again. The organiser will be notified of your resubmission and will review it again.',tip:{type:'tip',text:'You can resubmit as many times as needed. The organiser can see the history of all your submissions.'}}
+    ],
+    prev:{t:'← What happens after submitting',s:'sup-after'}, next:{t:'Managing Your Tasks →',s:'sup-tasks'}
+  },
+  'sup-tasks': {
+    title:'Managing your supplier tasks',
+    time:'3 min read',
+    intro:'The Tasks page gives you an overview of all the data submissions you\'ve been asked to complete, across all events.',
+    steps:[
+      {t:'View your tasks',d:'Go to <strong>Tasks</strong> in the left sidebar. You\'ll see all assigned tasks with three tabs: <strong>Active</strong> (in progress), <strong>Completed</strong>, and <strong>All</strong>. Each task row shows the module name, event name, organiser, due date, assignee, and current status.'},
+      {t:'Open a task',d:'Click <strong>Open task</strong> on any task row. A detail panel opens on the right showing: the Event link, Module link, who requested it, who it\'s assigned to, the due date set by the organiser, and a space to set your own target date.',tip:{type:'warn',text:'"Mark as Complete" in this panel only marks it on your side — it does NOT submit data to the organiser. Always submit via the module.'}},
+      {t:'Filter your tasks',d:'Use the <strong>All assignees</strong> dropdown to filter by team member if your organisation has multiple contacts. Switch between Active, Completed, and All tabs to find specific tasks.'},
+      {t:'Add comments',d:'In the task panel, scroll down to the <strong>Comments</strong> section. You can add notes visible to your team — useful for tracking who is working on which part of the submission.'},
+      {t:'Track your status',d:'Task statuses you\'ll see: <strong>Active</strong> (assigned, in progress), <strong>Submitted</strong> (data sent for review), <strong>Approved</strong> (organiser approved), <strong>Changes Requested</strong> (organiser sent it back).'}
+    ],
+    prev:{t:'← Responding to Changes',s:'sup-changes'}, next:{t:'← Back to Supplier Guides',s:'home',tab:'sup'}
+  }
+};
+</script>
+
+<!-- MODULE ARTICLE TEMPLATE -->
+<div id="s-mod-article" class="screen">
+  <div class="back-bar"><button class="back-btn" id="mod-back-btn">← Module Guides</button></div>
+  <div class="mod-article-wrap">
+    <aside class="article-sidebar">
+      <div class="sb-heading">On this page</div>
+      <ul class="sb-nav" id="mod-sidebar-nav"></ul>
+      <br>
+      <div class="sb-heading" id="mod-related-heading" style="display:none">Related</div>
+      <ul class="sb-nav" id="mod-related-nav"></ul>
+    </aside>
+    <div class="article-content">
+      <div class="crumb" id="mod-crumb"></div>
+      <div class="atags" id="mod-tags"></div>
+      <h1 class="atitle" id="mod-title"></h1>
+      <p class="aintro" id="mod-intro"></p>
+      <div id="mod-steps"></div>
+      <div class="anav" id="mod-anav"></div>
+    </div>
+    <div class="video-rail" id="mod-video-rail">
+      <div class="vr-label">Video Guides</div>
+      <div id="mod-videos"></div>
+      <div class="vr-related" id="mod-vr-related"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SUPPLIER ARTICLE TEMPLATE -->
+<div id="s-sup-article" class="screen">
+  <div class="back-bar"><button class="back-btn" onclick="go('home');setTab('sup')">← Back to Supplier Guides</button></div>
+  <div class="article-wrap">
+    <aside class="article-sidebar">
+      <div class="sb-heading">On this page</div>
+      <ul class="sb-nav" id="sup-sidebar-nav"></ul>
+    </aside>
+    <div class="article-content">
+      <div class="crumb" id="sup-crumb"></div>
+      <div class="atags" id="sup-tags"></div>
+      <h1 class="atitle" id="sup-title"></h1>
+      <p class="aintro" id="sup-intro"></p>
+      <div id="sup-steps"></div>
+      <div class="anav" id="sup-anav"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+var currentTab = 'org';
+var currentScreen = 'home';
+
+function setTab(tab) {
+  currentTab = tab;
+  document.getElementById('t-org').classList.toggle('active', tab==='org');
+  document.getElementById('t-sup').classList.toggle('active', tab==='sup');
+  document.getElementById('c-org').style.display = tab==='org'?'block':'none';
+  document.getElementById('c-sup').style.display = tab==='sup'?'block':'none';
+}
+
+function go(id, opts) {
+  opts = opts || {};
+  window.scrollTo(0,0);
+
+  // Module articles
+  if (MODULE_DATA[id]) {
+    renderModuleArticle(id);
+    showScreen('mod-article');
+    return;
+  }
+  // Supplier articles
+  if (SUP_ARTICLES[id]) {
+    renderSupArticle(id);
+    showScreen('sup-article');
+    return;
+  }
+  // Home with optional tab
+  if (id === 'home') {
+    showScreen('home');
+    if (opts.tab) setTab(opts.tab);
+    return;
+  }
+  showScreen(id);
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
+  var el = document.getElementById('s-'+id);
+  if (el) { el.classList.add('active'); currentScreen = id; }
+}
+
+function renderModuleArticle(id) {
+  var d = MODULE_DATA[id];
+  if (!d) return;
+
+  // Back button
+  document.getElementById('mod-back-btn').onclick = function(){ go('module-hub'); };
+
+  // Crumb
+  document.getElementById('mod-crumb').innerHTML =
+    '<span onclick="go(\'home\')">Guides</span><span class="crumb-sep">/</span>' +
+    '<span onclick="go(\'module-hub\')">Module Guides</span><span class="crumb-sep">/</span>' +
+    '<span>' + d.name + '</span>';
+
+  // Tags
+  var tagsHtml = '<span class="tag tag-green">' + d.name + '</span><span class="tag tag-grey">' + d.time + '</span>';
+  d.tags.forEach(function(t){ tagsHtml += '<span class="tag tag-module">'+t+'</span>'; });
+  document.getElementById('mod-tags').innerHTML = tagsHtml;
+
+  // Title + intro
+  document.getElementById('mod-title').textContent = 'How to Submit ' + d.name + ' Data';
+  document.getElementById('mod-intro').innerHTML = d.intro;
+
+  // Sidebar
+  var sbNav = document.getElementById('mod-sidebar-nav');
+  sbNav.innerHTML = '';
+  d.steps.forEach(function(s, i) {
+    var li = document.createElement('li');
+    li.innerHTML = '<a ' + (i===0?'class="active"':'') + '>' + s.t + '</a>';
+    sbNav.appendChild(li);
+  });
+
+  // Steps
+  var stepsEl = document.getElementById('mod-steps');
+  stepsEl.innerHTML = '';
+  d.steps.forEach(function(s, i) {
+    var tipHtml = '';
+    if (s.tip) {
+      var cls = s.tip.type === 'warn' ? 'warn-box' : 'tip-box';
+      var icon = s.tip.type === 'warn' ? '⚠️' : '💡';
+      tipHtml = '<div class="'+cls+'">'+icon+' '+s.tip.text+'</div>';
+    }
+    stepsEl.innerHTML += '<div class="step"><div class="step-num">'+(i+1)+'</div><div class="step-body"><div class="step-title">'+s.t+'</div><div class="step-desc">'+s.d+'</div>'+tipHtml+'</div></div>';
+  });
+
+  // Nav buttons
+  document.getElementById('mod-anav').innerHTML =
+    '<button class="btn-out" onclick="go(\''+d.prev.s+'\')">'+d.prev.t+'</button>' +
+    '<button class="btn-pri" onclick="go(\''+d.next.s+'\')">'+d.next.t+'</button>';
+
+  // Videos
+  var videosEl = document.getElementById('mod-videos');
+  videosEl.innerHTML = '';
+  d.videos.forEach(function(v) {
+    videosEl.innerHTML +=
+      '<div class="vid-thumb"><span class="vid-tag">Video Guide</span><div class="play-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div>' +
+      '<div class="vid-meta"><div class="vid-title">'+v.t+'</div><div class="vid-dur">Watch: '+v.d+'</div></div>';
+  });
+
+  // Related
+  var relNav = document.getElementById('mod-related-nav');
+  var relHead = document.getElementById('mod-related-heading');
+  relNav.innerHTML = '';
+  if (d.related && d.related.length) {
+    relHead.style.display = '';
+    d.related.forEach(function(r) {
+      relNav.innerHTML += '<li><a onclick="go(\''+r.s+'\')">'+r.t+'</a></li>';
+    });
+  } else { relHead.style.display = 'none'; }
+}
+
+function renderSupArticle(id) {
+  var d = SUP_ARTICLES[id];
+  if (!d) return;
+
+  // Crumb
+  document.getElementById('sup-crumb').innerHTML =
+    '<span onclick="go(\'home\');setTab(\'sup\')">Guides</span><span class="crumb-sep">/</span>' +
+    '<span onclick="go(\'home\');setTab(\'sup\')">For Suppliers</span><span class="crumb-sep">/</span>' +
+    '<span>'+d.title+'</span>';
+
+  // Tags
+  document.getElementById('sup-tags').innerHTML =
+    '<span class="tag tag-green">For Suppliers</span><span class="tag tag-grey">'+d.time+'</span>';
+
+  // Title + intro
+  document.getElementById('sup-title').textContent = d.title;
+  document.getElementById('sup-intro').innerHTML = d.intro;
+
+  // Sidebar
+  var sbNav = document.getElementById('sup-sidebar-nav');
+  sbNav.innerHTML = '';
+  d.steps.forEach(function(s, i) {
+    var li = document.createElement('li');
+    li.innerHTML = '<a '+(i===0?'class="active"':'')+'>'+s.t+'</a>';
+    sbNav.appendChild(li);
+  });
+
+  // Steps
+  var stepsEl = document.getElementById('sup-steps');
+  stepsEl.innerHTML = '';
+  d.steps.forEach(function(s, i) {
+    var tipHtml = '';
+    if (s.tip) {
+      var cls = s.tip.type === 'warn' ? 'warn-box' : 'tip-box';
+      var icon = s.tip.type === 'warn' ? '⚠️' : '💡';
+      tipHtml = '<div class="'+cls+'">'+icon+' '+s.tip.text+'</div>';
+    }
+    stepsEl.innerHTML += '<div class="step"><div class="step-num">'+(i+1)+'</div><div class="step-body"><div class="step-title">'+s.t+'</div><div class="step-desc">'+s.d+'</div>'+tipHtml+'</div></div>';
+  });
+
+  // Nav buttons
+  var prevAction = d.prev.tab ?
+    "go('"+d.prev.s+"');setTab('"+d.prev.tab+"')" :
+    "go('"+d.prev.s+"')";
+  var nextAction = d.next.tab ?
+    "go('"+d.next.s+"');setTab('"+d.next.tab+"')" :
+    "go('"+d.next.s+"')";
+  document.getElementById('sup-anav').innerHTML =
+    '<button class="btn-out" onclick="'+prevAction+'">'+d.prev.t+'</button>' +
+    '<button class="btn-pri" onclick="'+nextAction+'">'+d.next.t+'</button>';
+}
+</script>
+</body>
+</html>
